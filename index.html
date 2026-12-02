@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Devis gratuit selon vos photos — Ménage Express</title>
+<title>Demande de soumission gratuite — Ménage Express</title>
 <style>
   :root{
     --blue:#0b4f8a;
@@ -264,27 +264,27 @@
 
   <header class="topband">
     <div class="brand">Ménage Express</div>
-    <h1>Devis gratuit selon vos photos</h1>
-    <p><strong>Soumission rapide avec photos.</strong> Prenez des photos des pièces et des travaux à faire. Avec des photos claires et une description bien détaillée du service demandé, notre personnel vous répond <strong>dans les plus brefs délais</strong> avec une estimation préliminaire — environ 90&nbsp;% du prix réel — qui inclut les heures estimées par visite. Le prix final est confirmé lors d'une visite gratuite, avant le début du contrat.</p>
+    <h1>Demande de soumission gratuite</h1>
+    <p><strong>La soumission gratuite avec vos photos — voici comment ça fonctionne :</strong> ajoutez jusqu'à <strong>10 photos</strong> des travaux à faire, prises directement avec la caméra de votre téléphone ou choisies dans votre galerie, puis décrivez le service demandé en détail. Notre personnel vous répond <strong>dans les plus brefs délais</strong> avec une estimation préliminaire — environ 90&nbsp;% du prix réel — qui inclut les heures estimées par visite. Le prix final est confirmé lors d'une visite gratuite, avant le début du contrat. C'est gratuit et sans engagement.</p>
   </header>
 
   <section class="steps" aria-label="Comment ça fonctionne">
-    <div class="step"><div class="step-num">1</div><div><strong>Prenez vos photos</strong><span>Les pièces, les surfaces et les travaux à faire, directement avec votre téléphone.</span></div></div>
-    <div class="step"><div class="step-num">2</div><div><strong>Recevez votre estimation</strong><span>Photos claires et description détaillée : notre personnel vous répond dans les plus brefs délais, avec une estimation à environ 90&nbsp;% du prix réel et les heures estimées par visite.</span></div></div>
-    <div class="step"><div class="step-num">3</div><div><strong>Visite gratuite</strong><span>On voit les lieux en vrai, on confirme les tâches et le prix final — puis le contrat peut commencer.</span></div></div>
+    <div class="step"><div class="step-num">1</div><div><strong>Ajoutez vos photos</strong><span>Jusqu'à 10 photos des pièces, des surfaces et des travaux à faire — prises avec la caméra de votre téléphone ou choisies dans votre galerie.</span></div></div>
+    <div class="step"><div class="step-num">2</div><div><strong>Décrivez les travaux</strong><span>Dites-nous en détail le service demandé et laissez vos coordonnées : c'est ce qui permet une estimation juste et rapide.</span></div></div>
+    <div class="step"><div class="step-num">3</div><div><strong>Estimation, puis visite gratuite</strong><span>Notre personnel vous répond dans les plus brefs délais avec une estimation à environ 90&nbsp;% du prix réel et les heures estimées par visite. On confirme ensuite les tâches et le prix final lors d'une visite gratuite — puis le contrat peut commencer.</span></div></div>
   </section>
 
   <!-- Hidden iframe so the FormSubmit POST does not leave this page -->
   <iframe name="envoi_cache" title="" style="display:none" aria-hidden="true"></iframe>
 
   <form id="devisForm" action="https://formsubmit.co/contact@cleanentretien.online" method="POST" enctype="multipart/form-data" target="envoi_cache" novalidate>
-    <input type="hidden" name="_subject" value="Nouvelle demande de devis par photos — Ménage Express" />
+    <input type="hidden" name="_subject" value="Nouvelle demande de soumission gratuite (avec photos) — Ménage Express" />
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_captcha" value="false" />
 
     <section class="camera-zone" aria-labelledby="photos-title">
       <h2 id="photos-title">Montrez-nous les travaux à faire</h2>
-      <p class="hint">Touchez le gros bouton : la caméra de votre téléphone s'ouvre pour photographier les travaux en temps réel. Prenez des photos claires et bien éclairées — c'est ce qui permet une estimation juste et rapide.</p>
+      <p class="hint">Touchez le gros bouton : la caméra de votre téléphone s'ouvre pour photographier les travaux en temps réel — ou choisissez des photos déjà prises dans votre galerie. Vous pouvez ajouter jusqu'à 10 photos. Prenez des photos claires et bien éclairées — c'est ce qui permet une estimation juste et rapide.</p>
 
       <button type="button" class="btn-camera" id="btnCamera">📷 Prendre des photos</button>
       <button type="button" class="btn-gallery" id="btnGallery">🖼️ Choisir des photos de ma galerie</button>
@@ -348,13 +348,13 @@
 
     <p class="error-note" id="formError" role="alert"></p>
 
-    <button type="submit" class="btn-submit" id="btnSubmit">Envoyer mes photos et demander mon devis gratuit</button>
+    <button type="submit" class="btn-submit" id="btnSubmit">Envoyer ma demande de soumission gratuite</button>
     <p class="privacy">Vos photos servent uniquement à préparer votre estimation.</p>
   </form>
 
   <section class="confirm" id="confirmBox" aria-live="polite">
     <div class="check" aria-hidden="true">✓</div>
-    <h2>Demande envoyée !</h2>
+    <h2>Demande de soumission gratuite envoyée !</h2>
     <p>Merci ! Vos photos sont envoyées. Notre personnel vous répondra dans les plus brefs délais avec votre estimation préliminaire — environ 90&nbsp;% du prix réel — incluant les heures estimées par visite. Nous planifierons ensuite la visite gratuite pour confirmer le prix final.</p>
   </section>
 
