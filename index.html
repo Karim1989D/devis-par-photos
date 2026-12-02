@@ -265,12 +265,12 @@
   <header class="topband">
     <div class="brand">Ménage Express</div>
     <h1>Devis gratuit selon vos photos</h1>
-    <p>Soumission rapide avec photos : prenez des photos des pièces et des travaux à faire, recevez une estimation préliminaire — environ 90&nbsp;% du prix réel.</p> Le prix final est confirmé lors d'une visite gratuite, avant le début du contrat. Réponse avec votre estimation dans un délai de 60 minutes à 12 heures.</p>
+    <p><strong>Soumission rapide avec photos.</strong> Prenez des photos des pièces et des travaux à faire. Avec des photos claires et une description bien détaillée du service demandé, notre personnel vous répond <strong>dans les plus brefs délais</strong> avec une estimation préliminaire — environ 90&nbsp;% du prix réel — qui inclut les heures estimées par visite. Le prix final est confirmé lors d'une visite gratuite, avant le début du contrat.</p>
   </header>
 
   <section class="steps" aria-label="Comment ça fonctionne">
     <div class="step"><div class="step-num">1</div><div><strong>Prenez vos photos</strong><span>Les pièces, les surfaces et les travaux à faire, directement avec votre téléphone.</span></div></div>
-    <div class="step"><div class="step-num">2</div><div><strong>Recevez votre estimation</strong><span>Une estimation préliminaire à environ 90&nbsp;% du prix réel, basée sur vos photos — réponse en 60 minutes à 12 heures.</span></div></div>
+    <div class="step"><div class="step-num">2</div><div><strong>Recevez votre estimation</strong><span>Photos claires et description détaillée : notre personnel vous répond dans les plus brefs délais, avec une estimation à environ 90&nbsp;% du prix réel et les heures estimées par visite.</span></div></div>
     <div class="step"><div class="step-num">3</div><div><strong>Visite gratuite</strong><span>On voit les lieux en vrai, on confirme les tâches et le prix final — puis le contrat peut commencer.</span></div></div>
   </section>
 
@@ -284,7 +284,7 @@
 
     <section class="camera-zone" aria-labelledby="photos-title">
       <h2 id="photos-title">Montrez-nous les travaux à faire</h2>
-      <p class="hint">Touchez le gros bouton : la caméra de votre téléphone s'ouvre pour photographier les travaux en temps réel. Des photos claires et nettes donnent une estimation plus juste.</p>
+      <p class="hint">Touchez le gros bouton : la caméra de votre téléphone s'ouvre pour photographier les travaux en temps réel. Prenez des photos claires et bien éclairées — c'est ce qui permet une estimation juste et rapide.</p>
 
       <button type="button" class="btn-camera" id="btnCamera">📷 Prendre des photos</button>
       <button type="button" class="btn-gallery" id="btnGallery">🖼️ Choisir des photos de ma galerie</button>
@@ -330,8 +330,20 @@
     </div>
 
     <div class="field">
-      <label for="description">Service demandé — description des travaux <span class="opt">(clarifiez en détail, s.v.p.)</span></label>
-      <textarea id="description" name="Description des travaux" placeholder="Décrivez les travaux en détail : les pièces, les surfaces, l'état des lieux, ce qui est le plus important pour vous… Plus votre description est détaillée, plus l'estimation est précise."></textarea>
+      <label for="heures">Combien d'heures par visite estimez-vous ? <span class="opt">(votre estimation — on la confirme à la visite gratuite)</span></label>
+      <select id="heures" name="Heures estimées par visite (par le client)">
+        <option value="Je ne sais pas" selected>Je ne sais pas</option>
+        <option value="1 à 2 heures">1 à 2 heures</option>
+        <option value="2 à 3 heures">2 à 3 heures</option>
+        <option value="3 à 4 heures">3 à 4 heures</option>
+        <option value="4 à 5 heures">4 à 5 heures</option>
+        <option value="5 heures et plus">5 heures et plus</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="description">Service demandé — description des travaux <span class="opt">(plus c'est détaillé, plus l'estimation est précise)</span></label>
+      <textarea id="description" name="Service demandé — description des travaux" placeholder="Décrivez en détail le service que vous demandez. Ex. : Grand ménage d'une maison, planchers à cirer, cuisine et salles de bain en profondeur…"></textarea>
     </div>
 
     <p class="error-note" id="formError" role="alert"></p>
@@ -343,7 +355,7 @@
   <section class="confirm" id="confirmBox" aria-live="polite">
     <div class="check" aria-hidden="true">✓</div>
     <h2>Demande envoyée !</h2>
-    <p>Merci ! Vos photos sont envoyées. Vous recevrez votre estimation préliminaire (environ 90 % du prix réel) dans un délai de 60 minutes à 12 heures, puis nous planifierons la visite gratuite pour confirmer le prix final.</p>
+    <p>Merci ! Vos photos sont envoyées. Notre personnel vous répondra dans les plus brefs délais avec votre estimation préliminaire — environ 90&nbsp;% du prix réel — incluant les heures estimées par visite. Nous planifierons ensuite la visite gratuite pour confirmer le prix final.</p>
   </section>
 
   <div class="divider">Vous préférez discuter directement ?</div>
