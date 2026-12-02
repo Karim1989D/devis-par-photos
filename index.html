@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Devis gratuit selon vos photos — Ménage Express</title>
+<style>
+  :root{
+    --blue:#0b4f8a;
+    --blue-dark:#083a66;
+    --blue-mid:#1266ad;
+    --blue-soft:#eaf2f9;
+    --blue-border:#c7dcee;
+    --ink:#17242f;
+    --muted:#52606d;
+    --line:#dbe3ea;
+    --bg:#ffffff;
+    --card:#f7fafc;
+    --green:#128c4a;
+    --green-dark:#0d6e39;
+    --red:#b42318;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+    font-size:17px;
+  }
+  a{color:var(--blue)}
+  button,[role="button"],select,input,textarea{font:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:48px}
+
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px 40px}
+
+  /* ---- Header band ---- */
+  .topband{
+    background:var(--blue);
+    color:#fff;
+    margin:0 -18px;
+    padding:22px 18px 20px;
+  }
+  .brand{
+    font-weight:800;
+    letter-spacing:.02em;
+    font-size:15px;
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+  }
+  .brand::before{
+    content:"";width:10px;height:10px;border-radius:50%;background:#7fc1f0;flex:0 0 auto;
+  }
+  .topband h1{
+    margin:10px 0 8px;
+    font-size:32px;
+    line-height:1.12;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+  .topband p{margin:0;color:#dbeeff;font-size:16.5px;line-height:1.5;max-width:54ch}
+
+  /* ---- Steps ---- */
+  .steps{
+    display:grid;grid-template-columns:1fr;gap:10px;
+    margin:18px 0 6px;
+  }
+  @media(min-width:560px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{
+    background:var(--blue-soft);
+    border:1px solid var(--blue-border);
+    border-radius:var(--radius);
+    padding:13px 14px;
+    display:flex;gap:11px;align-items:flex-start;
+  }
+  .step-num{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+    background:var(--blue);color:#fff;font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .step strong{display:block;font-size:15.5px;line-height:1.3}
+  .step span{font-size:14px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+
+  /* ---- Camera zone ---- */
+  .camera-zone{
+    margin-top:18px;
+    border:2px solid var(--blue-border);
+    border-radius:18px;
+    padding:18px 16px 16px;
+    background:var(--card);
+    text-align:center;
+  }
+  .camera-zone h2{margin:0 0 4px;font-size:20px;line-height:1.25}
+  .camera-zone .hint{margin:0 0 16px;color:var(--muted);font-size:15px}
+  .btn-camera{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;
+    min-height:72px;
+    padding:16px 18px;
+    border:0;border-radius:14px;
+    background:var(--blue);
+    color:#fff;
+    font-size:21px;font-weight:800;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(11,79,138,.28);
+  }
+  .btn-camera:active{background:var(--blue-dark)}
+  .btn-camera:focus-visible,.btn-gallery:focus-visible,.btn-submit:focus-visible,.btn-whatsapp:focus-visible,.thumb-remove:focus-visible{
+    outline:3px solid #7fc1f0;outline-offset:2px;
+  }
+  .btn-gallery{
+    margin-top:12px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;
+    min-height:52px;
+    padding:12px 16px;
+    border-radius:12px;
+    border:1.5px solid var(--blue);
+    background:#fff;color:var(--blue);
+    font-weight:700;font-size:16px;cursor:pointer;
+  }
+  .photo-count{margin:14px 0 0;font-size:14.5px;color:var(--muted);font-weight:600}
+  .photo-count.has{color:var(--blue-dark)}
+
+  .thumbs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    margin-top:14px;text-align:left;
+  }
+  @media(min-width:560px){.thumbs{grid-template-columns:repeat(4,1fr)}}
+  .thumb{
+    position:relative;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background:#eef3f7;aspect-ratio:1;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb-remove{
+    position:absolute;top:6px;right:6px;
+    width:36px;height:36px;min-height:36px;
+    border-radius:50%;border:0;
+    background:rgba(8,30,50,.82);color:#fff;
+    font-size:20px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .thumb-name{
+    position:absolute;left:0;right:0;bottom:0;
+    background:rgba(8,30,50,.72);color:#fff;
+    font-size:11px;padding:4px 6px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .empty-note{margin:14px 0 2px;font-size:14.5px;color:var(--muted)}
+  .error-note{
+    display:none;margin-top:12px;padding:11px 13px;border-radius:10px;
+    background:#fdf0ef;border:1px solid #f2c6c1;color:var(--red);
+    font-size:15px;font-weight:600;text-align:left;
+  }
+  .error-note.show{display:block}
+
+  /* ---- Form ---- */
+  form{margin-top:26px}
+  .form-title{font-size:21px;margin:0 0 4px;line-height:1.3}
+  .form-sub{margin:0 0 18px;color:var(--muted);font-size:15px}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:15.5px;margin-bottom:6px}
+  label .req{color:var(--red)}
+  label .opt{font-weight:400;color:var(--muted);font-size:14px}
+  input[type="text"],input[type="tel"],select,textarea{
+    width:100%;
+    padding:13px 14px;
+    border:1.5px solid #b9c7d3;
+    border-radius:10px;
+    background:#fff;color:var(--ink);
+    min-height:52px;
+  }
+  textarea{min-height:110px;resize:vertical;line-height:1.5}
+  input:focus,select:focus,textarea:focus{
+    outline:3px solid #bcdcF5;outline-color:#bcdcf5;border-color:var(--blue-mid);
+  }
+  .radio-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .radio-card{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:12px 10px;
+    border:1.5px solid #b9c7d3;border-radius:10px;
+    font-weight:700;background:#fff;text-align:center;cursor:pointer;margin:0;
+  }
+  .radio-card:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+  .radio-card input{
+    width:20px;height:20px;min-height:20px;flex:0 0 auto;
+    accent-color:var(--blue-dark);cursor:pointer;margin:0;
+  }
+  .radio-card:has(input:checked) input{accent-color:#fff}
+  .max-note{
+    display:none;margin-top:12px;padding:11px 13px;border-radius:10px;
+    background:#fff7e8;border:1px solid #ecd28f;color:#6b4e00;
+    font-size:15px;font-weight:700;text-align:left;
+  }
+  .max-note.show{display:block}
+
+  .btn-submit{
+    width:100%;min-height:60px;margin-top:6px;
+    border:0;border-radius:12px;
+    background:var(--blue-dark);color:#fff;
+    font-size:18px;font-weight:800;cursor:pointer;padding:15px 18px;
+  }
+  .btn-submit:active{background:var(--blue)}
+  .btn-submit[disabled]{opacity:.65;cursor:wait}
+  .privacy{margin:12px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
+
+  .divider{
+    display:flex;align-items:center;gap:12px;margin:26px 0 14px;color:var(--muted);font-size:14px;font-weight:600;
+  }
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .btn-whatsapp{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;min-height:60px;padding:15px 18px;
+    border-radius:12px;background:var(--green);color:#fff;
+    font-size:17.5px;font-weight:800;text-decoration:none;text-align:center;
+  }
+  .btn-whatsapp:active{background:var(--green-dark)}
+  .whatsapp-note{margin:9px 0 0;font-size:14px;color:var(--muted);text-align:center}
+
+  .btn-call{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:52px;margin-top:12px;padding:12px 16px;
+    border-radius:12px;border:1.5px solid var(--blue-border);
+    background:var(--blue-soft);color:var(--blue-dark);
+    font-weight:700;text-decoration:none;
+  }
+
+  /* ---- Confirmation ---- */
+  .confirm{
+    display:none;
+    margin-top:26px;
+    border:2px solid #a9d9bc;
+    background:#eefaf2;
+    border-radius:16px;
+    padding:22px 18px;
+    text-align:center;
+  }
+  .confirm.show{display:block}
+  .confirm .check{
+    width:56px;height:56px;border-radius:50%;margin:0 auto 12px;
+    background:var(--green);color:#fff;font-size:30px;
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+  }
+  .confirm h2{margin:0 0 8px;font-size:22px;line-height:1.3;color:#0b4d26}
+  .confirm p{margin:0 auto;max-width:52ch;color:#234434;font-size:16px}
+
+  footer{
+    margin-top:34px;border-top:1px solid var(--line);padding-top:18px;
+    color:var(--muted);font-size:14.5px;line-height:1.7;text-align:center;
+  }
+  footer strong{color:var(--ink)}
+  footer a{font-weight:700;text-decoration:none}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topband">
+    <div class="brand">Ménage Express</div>
+    <h1>Devis gratuit selon vos photos</h1>
+    <p>Prenez des photos des pièces et des travaux à faire, recevez une estimation préliminaire — environ 90&nbsp;% du prix réel. Le prix final est confirmé lors d'une visite gratuite, avant le début du contrat.</p>
+  </header>
+
+  <section class="steps" aria-label="Comment ça fonctionne">
+    <div class="step"><div class="step-num">1</div><div><strong>Prenez vos photos</strong><span>Les pièces, les surfaces et les travaux à faire, directement avec votre téléphone.</span></div></div>
+    <div class="step"><div class="step-num">2</div><div><strong>Recevez votre estimation</strong><span>Une estimation préliminaire à environ 90&nbsp;% du prix réel, basée sur vos photos.</span></div></div>
+    <div class="step"><div class="step-num">3</div><div><strong>Visite gratuite</strong><span>On voit les lieux en vrai, on confirme les tâches et le prix final — puis le contrat peut commencer.</span></div></div>
+  </section>
+
+  <!-- Hidden iframe so the FormSubmit POST does not leave this page -->
+  <iframe name="envoi_cache" title="" style="display:none" aria-hidden="true"></iframe>
+
+  <form id="devisForm" action="https://formsubmit.co/contact@cleanentretien.online" method="POST" enctype="multipart/form-data" target="envoi_cache" novalidate>
+    <input type="hidden" name="_subject" value="Nouvelle demande de devis par photos — Ménage Express" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_captcha" value="false" />
+
+    <section class="camera-zone" aria-labelledby="photos-title">
+      <h2 id="photos-title">Montrez-nous les travaux à faire</h2>
+      <p class="hint">Touchez le gros bouton : la caméra de votre téléphone s'ouvre pour photographier les travaux en temps réel.</p>
+
+      <button type="button" class="btn-camera" id="btnCamera">📷 Prendre des photos</button>
+      <button type="button" class="btn-gallery" id="btnGallery">🖼️ Choisir des photos de ma galerie</button>
+
+      <!-- Camera input: opens the phone camera directly -->
+      <input class="visually-hidden" type="file" id="cameraInput" accept="image/*" capture="environment" multiple tabindex="-1" aria-hidden="true" />
+      <!-- Gallery input: lets the client pick existing photos -->
+      <input class="visually-hidden" type="file" id="galleryInput" accept="image/*" multiple tabindex="-1" aria-hidden="true" />
+      <!-- Real form field that carries all selected photos on submit -->
+      <input class="visually-hidden" type="file" id="photosInput" name="photos" accept="image/*" multiple tabindex="-1" aria-hidden="true" />
+
+      <p class="photo-count" id="photoCount">0 / 10 photos</p>
+      <p class="max-note" id="maxNote" role="alert">Maximum de 10 photos par demande.</p>
+      <div class="thumbs" id="thumbs" aria-live="polite"></div>
+      <p class="empty-note" id="emptyNote">Conseil : photographiez chaque pièce au complet, puis les détails importants (planchers, surfaces, endroits très sales ou abîmés).</p>
+      <p class="error-note" id="photoError" role="alert">Ajoutez au moins une photo des travaux à faire avant d'envoyer votre demande.</p>
+    </section>
+
+    <h2 class="form-title" style="margin-top:28px">Vos coordonnées</h2>
+    <p class="form-sub">Pour qu'on puisse vous envoyer votre estimation et planifier la visite gratuite.</p>
+
+    <div class="field">
+      <label for="nom">Votre nom <span class="req" aria-hidden="true">*</span></label>
+      <input type="text" id="nom" name="Nom du client" autocomplete="name" required placeholder="Ex. : Marie Tremblay" />
+    </div>
+
+    <div class="field">
+      <label for="telephone">Votre téléphone <span class="req" aria-hidden="true">*</span></label>
+      <input type="tel" id="telephone" name="Téléphone" autocomplete="tel" inputmode="tel" required placeholder="Votre numéro de téléphone" />
+    </div>
+
+    <div class="field">
+      <label for="ville">Ville <span class="opt">(optionnel)</span></label>
+      <input type="text" id="ville" name="Ville" autocomplete="address-level2" placeholder="Ex. : Rivière-du-Loup" />
+    </div>
+
+    <div class="field">
+      <span style="display:block;font-weight:700;font-size:15.5px;margin-bottom:6px" id="lieu-label">Type de lieu</span>
+      <div class="radio-row" role="radiogroup" aria-labelledby="lieu-label">
+        <label class="radio-card"><input type="radio" name="Type de lieu" value="Résidentiel" checked />Résidentiel</label>
+        <label class="radio-card"><input type="radio" name="Type de lieu" value="Commercial" />Commercial</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="description">Description des travaux <span class="opt">(optionnel)</span></label>
+      <textarea id="description" name="Description des travaux" placeholder="Ex. : Grand ménage d'une maison, planchers à cirer, cuisine et salles de bain en profondeur…"></textarea>
+    </div>
+
+    <p class="error-note" id="formError" role="alert"></p>
+
+    <button type="submit" class="btn-submit" id="btnSubmit">Envoyer mes photos et demander mon devis gratuit</button>
+    <p class="privacy">Vos photos servent uniquement à préparer votre estimation.</p>
+  </form>
+
+  <section class="confirm" id="confirmBox" aria-live="polite">
+    <div class="check" aria-hidden="true">✓</div>
+    <h2>Demande envoyée !</h2>
+    <p>Merci ! Vos photos sont envoyées. Vous recevrez votre estimation préliminaire, puis nous planifierons la visite gratuite pour confirmer le prix final.</p>
+  </section>
+
+  <div class="divider">Vous préférez discuter directement ?</div>
+
+  <a class="btn-whatsapp" href="https://wa.me/15813378471?text=Bonjour%2C%20je%20veux%20un%20devis%20pour%20des%20travaux%20de%20m%C3%A9nage.%20Voici%20mes%20photos%20%3A" target="_blank" rel="noopener">💬 Ou écrivez-nous sur WhatsApp</a>
+  <p class="whatsapp-note">Joignez vos photos directement dans la conversation WhatsApp.</p>
+
+  <a class="btn-call" href="tel:+15813378471">📞 Appeler Ménage Express — 581-337-8471</a>
+
+  <footer>
+    <strong>Ménage Express</strong> — <a href="tel:+15813378471">581-337-8471</a> — <a href="https://cleanentretien.online" target="_blank" rel="noopener">cleanentretien.online</a><br />
+    Secteurs desservis : de La Pocatière à Rimouski
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var cameraInput = document.getElementById('cameraInput');
+  var galleryInput = document.getElementById('galleryInput');
+  var photosInput  = document.getElementById('photosInput');
+  var thumbs       = document.getElementById('thumbs');
+  var photoCount   = document.getElementById('photoCount');
+  var emptyNote    = document.getElementById('emptyNote');
+  var photoError   = document.getElementById('photoError');
+  var formError    = document.getElementById('formError');
+  var form         = document.getElementById('devisForm');
+  var btnSubmit    = document.getElementById('btnSubmit');
+  var confirmBox   = document.getElementById('confirmBox');
+
+  var MAX_PHOTOS = 10;
+  var selected = []; // [{file, url, key}]
+  var maxNote = document.getElementById('maxNote');
+
+  document.getElementById('btnCamera').addEventListener('click', function(){
+    if(selected.length >= MAX_PHOTOS){ maxNote.classList.add('show'); maxNote.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    cameraInput.click();
+  });
+  document.getElementById('btnGallery').addEventListener('click', function(){
+    if(selected.length >= MAX_PHOTOS){ maxNote.classList.add('show'); maxNote.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    galleryInput.click();
+  });
+
+  function keyOf(f){ return f.name + '|' + f.size + '|' + f.lastModified; }
+
+  function addFiles(fileList){
+    if(!fileList) return;
+    var hitLimit = false;
+    for(var i=0;i<fileList.length;i++){
+      var f = fileList[i];
+      if(!f.type || f.type.indexOf('image/') !== 0) continue;
+      var k = keyOf(f);
+      var exists = selected.some(function(s){ return s.key === k; });
+      if(exists) continue;
+      if(selected.length >= MAX_PHOTOS){ hitLimit = true; continue; }
+      selected.push({ file:f, url: URL.createObjectURL(f), key:k });
+    }
+    if(hitLimit){
+      maxNote.classList.add('show');
+      setTimeout(function(){ maxNote.scrollIntoView({behavior:'smooth', block:'center'}); }, 60);
+    }
+    render();
+  }
+
+  function syncInput(){
+    try{
+      var dt = new DataTransfer();
+      selected.forEach(function(s){ dt.items.add(s.file); });
+      photosInput.files = dt.files;
+    }catch(e){ /* older browsers: form still submits other fields */ }
+  }
+
+  function render(){
+    thumbs.innerHTML = '';
+    selected.forEach(function(s, idx){
+      var cell = document.createElement('div');
+      cell.className = 'thumb';
+      var img = document.createElement('img');
+      img.src = s.url;
+      img.alt = 'Photo ' + (idx+1) + ' des travaux à faire';
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'thumb-remove';
+      rm.setAttribute('aria-label', 'Retirer la photo ' + (idx+1));
+      rm.textContent = '×';
+      rm.addEventListener('click', function(){
+        URL.revokeObjectURL(s.url);
+        selected.splice(idx,1);
+        render();
+      });
+      var nm = document.createElement('div');
+      nm.className = 'thumb-name';
+      nm.textContent = 'Photo ' + (idx+1);
+      cell.appendChild(img);
+      cell.appendChild(rm);
+      cell.appendChild(nm);
+      thumbs.appendChild(cell);
+    });
+
+    if(selected.length < MAX_PHOTOS){ maxNote.classList.remove('show'); }
+    if(selected.length === 0){
+      photoCount.textContent = '0 / 10 photos';
+      photoCount.classList.remove('has');
+      emptyNote.style.display = '';
+    } else {
+      photoCount.textContent = selected.length + ' / 10 photos' + (selected.length >= MAX_PHOTOS ? ' — maximum atteint' : ' — touchez le bouton pour en ajouter d\u2019autres');
+      photoCount.classList.add('has');
+      emptyNote.style.display = 'none';
+      photoError.classList.remove('show');
+    }
+    syncInput();
+  }
+
+  cameraInput.addEventListener('change', function(){ addFiles(cameraInput.files); cameraInput.value=''; });
+  galleryInput.addEventListener('change', function(){ addFiles(galleryInput.files); galleryInput.value=''; });
+
+  form.addEventListener('submit', function(e){
+    formError.classList.remove('show');
+    photoError.classList.remove('show');
+
+    var nom = document.getElementById('nom').value.trim();
+    var tel = document.getElementById('telephone').value.trim();
+
+    if(!nom || !tel){
+      e.preventDefault();
+      formError.textContent = 'Veuillez indiquer votre nom et votre numéro de téléphone pour qu\u2019on puisse vous répondre.';
+      formError.classList.add('show');
+      formError.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    if(selected.length === 0){
+      e.preventDefault();
+      photoError.classList.add('show');
+      photoError.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    syncInput();
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = 'Envoi en cours…';
+
+    // The form posts to FormSubmit in the hidden iframe; show the confirmation here.
+    setTimeout(function(){
+      form.style.display = 'none';
+      confirmBox.classList.add('show');
+      confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>
